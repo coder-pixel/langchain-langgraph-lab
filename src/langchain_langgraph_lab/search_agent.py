@@ -1,4 +1,5 @@
-from langchain_groq import ChatGroq
+# from langchain_groq import ChatGroq
+from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 from langchain_core.messages import HumanMessage
@@ -21,7 +22,7 @@ load_dotenv()
 #     # return "Tokyo weather is Sunny!"
 #     return tavily.search(query=query)
 
-llm = ChatGroq(model="openai/gpt-oss-120b")
+llm = ChatOpenAI(model="gpt-6-luna")
 tools = [TavilySearch()]
 
 agent = create_agent(model=llm, tools=tools)
