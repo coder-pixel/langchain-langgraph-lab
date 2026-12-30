@@ -6,6 +6,10 @@ from langchain_core.messages import HumanMessage
 from dotenv import load_dotenv
 from langchain_tavily import TavilySearch 
 
+from typing import List
+from pydantic import BaseModel, Field
+
+
 load_dotenv()
 
 # tavily = TavilyClient()
@@ -22,10 +26,23 @@ load_dotenv()
 #     # return "Tokyo weather is Sunny!"
 #     return tavily.search(query=query)
 
+class Source(BaseModel):
+    """
+    Schema for a source used by the agent to answer the query.
+    """
+    url: str = Field(description="The URL of the source.")
+
+class AgentResponse(BaseModel):
+    """
+    Schema for the agent's response.
+    """
+    response: str = Field(description="The response from the agent to the query.")
+    sources: List[Source] = Field(default_factory=list, description="The sources used by the agent to answer the query.")
+
 llm = ChatOpenAI(model="gpt-6-luna")
 tools = [TavilySearch()]
 
-agent = create_agent(model=llm, tools=tools)
+agent = create_agent(model=llm, tools=tools, response_format=AgentResponse)
 
 def main():
     # print(agent.invoke({"input": "Tokyo"}))
